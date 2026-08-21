@@ -1,0 +1,22 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("PDF Workspace", "One place for every PDF job.", "Open a focused page to convert, merge, split, organize, rotate, redact, protect, or compress.") }}
+
+{% set cards = [
+  {"href": url_for('pdf_convert.from_page'), "badge": "From PDF", "title": "PDF → DOCX/TXT/Office/Images", "desc": "One export form with OCR for text; keeps layout for Office, HTML, or PNG pages."},
+  {"href": url_for('pdf_convert.to_page'), "badge": "To PDF", "title": "Office/HTML/Images → PDF", "desc": "Upload DOCX, PPTX, XLSX, HTML/Markdown, or images to get one clean PDF."},
+  {"href": url_for('pdf_merge.page'), "badge": "Merge", "title": "Combine PDFs", "desc": "Combine 2+ PDFs in the order you choose."},
+  {"href": url_for('pdf_split.page'), "badge": "Split", "title": "Split a PDF", "desc": "Split every page or at specific cut points; download a ZIP."},
+  {"href": url_for('pdf_organize.page'), "badge": "Organize", "title": "Remove / Extract pages", "desc": "Preview pages and drop or extract by page number."},
+  {"href": url_for('pdf_rotate.page'), "badge": "Rotate", "title": "Rotate pages", "desc": "Rotate all pages together or fine-tune per page."},
+  {"href": url_for('pdf_redact.page'), "badge": "Redact", "title": "Redact text", "desc": "Search terms or draw boxes with a live preview before exporting."},
+  {"href": url_for('pdf_protect.page'), "badge": "Secure", "title": "Protect / Unlock", "desc": "Set a password or unlock when you have the key."},
+  {"href": url_for('pdf_compress.page'), "badge": "Optimize", "title": "Compress / Rewrite", "desc": "Shrink file size with quick quality presets."},
+] %}
+
+{{ ui.card_grid(cards) }}
+{% endblock %}

@@ -1,0 +1,60 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %} {% import "components/toolkit.html" as ui %} {% block content %}
+{{ ui.hero("Convert to PDF", "Convert Other Formats To PDF.", "DOCX, PPTX, XLSX, HTML/Markdown, and images. Choose selectable text or flattened image PDFs.") }}
+
+<div class="card h-100 tool-card mb-4">
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <div>
+        <div class="tool-mark">To PDF</div>
+        <h5 class="card-title mb-1">Office / HTML / Markdown</h5>
+        <p class="text-muted small mb-0">Upload supported formats and we will convert them to PDF.</p>
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('pdf_convert.to_action') }}" enctype="multipart/form-data" class="v-stack gap-3 mt-auto">
+      <div>
+        <label class="form-label">Upload files</label>
+        <input class="form-control" type="file" name="office_files" accept=".docx,.pptx,.xlsx,.html,.htm,.md,.markdown,.png,.jpg,.jpeg,.webp,.bmp,.txt" multiple required />
+        <div class="form-text">Supported: txt, docx, pptx, xlsx, html/htm, md, png, jpg, jpeg, webp, bmp. Drop anywhere on the page or use the button.</div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label">PDF output</label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="pdf_output_mode" id="modeSelectable" value="selectable" checked />
+            <label class="form-check-label" for="modeSelectable">Selectable text (preserve text layers)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="pdf_output_mode" id="modeImage" value="image" />
+            <label class="form-check-label" for="modeImage">Image-based PDF (flattened)</label>
+          </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-end">
+          <div class="w-100 d-none" id="renderDpiRow">
+            <label class="form-label">Render DPI (for image PDFs)</label>
+            <input class="form-control" type="number" name="render_dpi" value="220" min="150" max="600" />
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Convert to PDF</button>
+    </form>
+  </div>
+</div>
+<div class="loading-overlay d-none" id="conversionOverlay">
+  <div class="loading-box">
+    <div class="spinner-border" role="status" aria-hidden="true"></div>
+    <div>
+      <div class="fw-semibold">Building PDF…</div>
+      <div class="small text-muted">Your files are being converted.</div>
+      <div class="progress mt-2" style="height: 6px">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width: 0%"></div>
+      </div>
+      <div class="small text-muted progress-percent mt-1">0%</div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/pdf/convert-to.js') }}"></script>
+{% endblock %}

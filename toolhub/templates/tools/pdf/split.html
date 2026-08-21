@@ -1,0 +1,27 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("Split PDF", "Break a PDF into parts.", "Split every page or at specific points, then download a ZIP of the pieces.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form method="post" action="{{ url_for('pdf_split.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <div>
+        <label class="form-label">PDF file</label>
+        <input class="form-control" type="file" name="pdf_file" accept=".pdf" required>
+      </div>
+      <div>
+        <label class="form-label">Split at page numbers (comma, optional)</label>
+        <input class="form-control" type="text" name="split_points" placeholder="e.g., 5, 12">
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-outline-light" type="submit" name="mode" value="every">Split every page</button>
+        <button class="btn btn-primary" type="submit" name="mode" value="points">Split at points</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

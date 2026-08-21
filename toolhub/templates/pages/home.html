@@ -1,0 +1,27 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+
+{% extends "base.html" %} {% import "components/toolkit.html" as ui %} {% block content %}
+<div class="hero mb-4 shadow-sm">
+  <div class="row align-items-center">
+    <div class="col-lg-9">
+      <div class="eyebrow mb-2">PRIVATE PDF WORKSPACE</div>
+      <h1 class="page-title mb-2">Edit PDFs without an account.</h1>
+      <p class="text-muted mb-3">Upload a file, make your change, download the result. Files are processed in a temporary workspace and removed after the response.</p>
+      <a class="btn btn-primary" href="{{ url_for('pdf_workspace.workspace') }}">Open PDF workspace</a>
+    </div>
+  </div>
+</div>
+
+{% set cards = [
+  {"href": url_for('pdf_convert.from_page'), "badge": "EXPORT", "title": "Convert from PDF", "desc": "Export text, DOCX, Office formats, HTML, Markdown, or page images with optional OCR."},
+  {"href": url_for('pdf_convert.to_page'), "badge": "CREATE", "title": "Convert to PDF", "desc": "Create PDFs from Office documents, HTML, Markdown, and images."},
+  {"href": url_for('pdf_merge.page'), "badge": "MERGE", "title": "Merge PDFs", "desc": "Combine multiple PDFs in the order you choose."},
+  {"href": url_for('pdf_organize.page'), "badge": "PAGES", "title": "Organize pages", "desc": "Remove or extract pages with a visual preview."},
+  {"href": url_for('pdf_rotate.page'), "badge": "ROTATE", "title": "Rotate pages", "desc": "Rotate every page or fine-tune individual pages."},
+  {"href": url_for('pdf_redact.page'), "badge": "REDACT", "title": "Redact PDF", "desc": "Permanently cover matching text or selected regions."},
+  {"href": url_for('pdf_protect.page'), "badge": "SECURE", "title": "Protect / unlock", "desc": "Add a password or unlock a PDF when you have the key."},
+  {"href": url_for('pdf_compress.page'), "badge": "OPTIMIZE", "title": "Compress PDF", "desc": "Reduce file size with quality presets."},
+  {"href": url_for('pdf_split.page'), "badge": "SPLIT", "title": "Split PDF", "desc": "Split every page or use custom breakpoints."}
+] %}
+{{ ui.card_grid(cards, 'row-cols-1 row-cols-md-2 row-cols-lg-3') }}
+{% endblock %}

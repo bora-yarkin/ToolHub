@@ -1,0 +1,36 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("Merge PDFs", "Combine files in one click.", "Upload 2 or more PDFs, set the order, and download a merged file.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form id="mergeForm" method="post" action="{{ url_for('pdf_merge.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <input type="hidden" name="merge_order" id="mergeOrder">
+      <div>
+        <label class="form-label">PDF files (2+)</label>
+        <input class="form-control" type="file" id="pdfMulti" name="pdf_files" accept=".pdf" multiple required>
+        <div class="text-muted small mt-1">After selecting, drag to reorder before merging.</div>
+      </div>
+      <div>
+        <label class="form-label">Set order</label>
+        <div id="orderList" class="drag-list text-muted small">Select files to see them here.</div>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="on" id="bookmarkFiles" name="bookmark_files">
+        <label class="form-check-label" for="bookmarkFiles">Add bookmarks at file starts</label>
+        <div class="text-muted small mt-1">Creates top-level bookmarks using each file name at its starting page.</div>
+      </div>
+      <button class="btn btn-primary" type="submit">Merge & download</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/pdf/merge.js') }}"></script>
+{% endblock %}

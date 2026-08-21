@@ -1,0 +1,64 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("Rotate pages", "Rotate with a live page preview.", "Upload once, spin individual pages or all pages at once, then download.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form id="rotateForm" method="post" action="{{ url_for('pdf_rotate.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <input type="hidden" name="rotate_all_deg" id="rotateAllDeg" value="0">
+      <input type="hidden" name="page_rotations" id="pageRotations" value="">
+      <div>
+        <label class="form-label">PDF file</label>
+        <input class="form-control" type="file" name="pdf_file" id="pdfFile" accept=".pdf" required>
+        <div class="text-muted small mt-1">Pages render below so you can rotate them individually or together.</div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div id="pageGrid" class="page-grid">
+            <div class="text-muted small">Upload a PDF to see per-page previews and rotation controls.</div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <div class="eyebrow mb-1">Rotation controls</div>
+                <div class="text-muted small">Rotate all pages or tweak individual ones from the grid.</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-light flex-grow-1" type="button" id="rotateAllLeft">Rotate all -90°</button>
+                <button class="btn btn-outline-light flex-grow-1" type="button" id="rotateAllRight">Rotate all +90°</button>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-light flex-grow-1" type="button" data-rotate-preset="0">Reset to 0°</button>
+                <button class="btn btn-outline-light flex-grow-1" type="button" data-rotate-preset="90">Set all 90°</button>
+                <button class="btn btn-outline-light flex-grow-1" type="button" data-rotate-preset="180">Set all 180°</button>
+              </div>
+              <div>
+                <div class="eyebrow mb-1">Selected page</div>
+                <div class="text-muted small" id="selectionStatus">No page selected yet.</div>
+              </div>
+              <div id="previewPane" class="preview-pane text-muted small flex-grow-1">Upload and click a page to preview it here.</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-secondary flex-grow-1" type="button" id="resetAll">Clear all rotations</button>
+                <button class="btn btn-primary flex-grow-1" type="submit">Download rotated PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="{{ url_for('static', filename='js/pdf/pdf-common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pdf/rotate.js') }}"></script>
+{% endblock %}

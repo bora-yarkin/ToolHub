@@ -1,0 +1,83 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("Redact PDF", "Mask sensitive terms with a live preview.", "Type words to redact everywhere and draw boxes directly on the PDF. Choose to remove text or black it out.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form id="redactForm" method="post" action="{{ url_for('pdf_redact.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <input type="hidden" name="redact_regions" id="redactRegions" value="[]">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">PDF file</label>
+          <input class="form-control" type="file" name="pdf_file" id="pdfFile" accept=".pdf" required>
+          <div class="text-muted small mt-1">Pages render below for visual selection. Works for scanned PDFs too.</div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <div class="eyebrow mb-1">Visual preview</div>
+                  <div class="text-muted small">Drag to draw redaction boxes; click a box to remove it.</div>
+                </div>
+                <div id="pageMeta" class="pill">No page loaded</div>
+              </div>
+              <div id="previewStage" class="preview-stage">
+                <div id="previewCanvasWrap" class="preview-canvas-wrap">
+                  <canvas id="previewCanvas"></canvas>
+                  <div id="redactOverlay" class="redact-overlay"></div>
+                </div>
+              </div>
+              <div class="text-muted small">Tip: use the word box to find terms automatically; manual boxes always render, even if the PDF has no text.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body v-stack gap-3">
+              <div>
+                <label class="form-label">Words to redact (comma)</label>
+                <input class="form-control" type="text" name="redact_terms" id="redactTerms" placeholder="secret, password, project x">
+                <div class="text-muted small mt-1">We will search the PDF for each term.</div>
+              </div>
+              <div>
+                <label class="form-label">Redaction style</label>
+                <select class="form-select" name="redact_mode" id="redactMode">
+                  <option value="blackout" selected>Black marker (hide text)</option>
+                  <option value="remove">Remove content (leave blank)</option>
+                </select>
+                <div class="text-muted small mt-1">Scanned PDFs get a black marker so redactions stand out.</div>
+              </div>
+              <div>
+                <div class="eyebrow mb-1">Marked regions</div>
+                <div class="text-muted small" id="regionCount">No regions selected.</div>
+                <div id="regionList" class="redact-list mt-2"></div>
+              </div>
+              <div>
+                <div class="eyebrow mb-1">Page thumbnails</div>
+                <div id="pageGrid" class="page-grid small-grid">
+                  <div class="text-muted small">Upload a PDF to navigate pages.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-primary" type="submit">Redact & download</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="{{ url_for('static', filename='js/pdf/pdf-common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pdf/redact.js') }}"></script>
+{% endblock %}

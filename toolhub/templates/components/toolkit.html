@@ -1,0 +1,33 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% macro hero(eyebrow=None, title=None, subtitle=None) -%}
+<div class="hero mb-4 shadow-sm">
+  <div class="d-flex align-items-start flex-wrap gap-3">
+    <div>
+      {% if eyebrow %}<div class="eyebrow mb-2">{{ eyebrow }}</div>{% endif %}
+      {% if title %}<h1 class="page-title mb-2">{{ title }}</h1>{% endif %}
+      {% if subtitle %}<p class="text-muted mb-0">{{ subtitle }}</p>{% endif %}
+    </div>
+    <div class="d-flex gap-2 flex-wrap ms-auto">
+      <a class="btn btn-outline-light" href="{{ url_for('site.home') }}">Back to home</a>
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro card_grid(items, columns='row-cols-1 row-cols-md-2 row-cols-lg-3') -%}
+<div class="row {{ columns }} g-3">
+  {% for item in items %}
+  <div class="col">
+    <a class="card h-100 tool-card text-decoration-none" href="{{ item.href }}">
+      <div class="card-body">
+        {% if item.badge %}<div class="tool-mark mb-2">{{ item.badge }}</div>{% endif %}
+        <h5 class="card-title">{{ item.title }}</h5>
+        {% if item.desc %}<p class="text-muted small mb-0">{{ item.desc }}</p>{% endif %}
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}

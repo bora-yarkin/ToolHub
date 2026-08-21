@@ -1,0 +1,27 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("Protect or unlock", "Set or remove a password.", "Lock a PDF with a password or unlock it if you have the key.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form method="post" action="{{ url_for('pdf_protect.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <div>
+        <label class="form-label">PDF file</label>
+        <input class="form-control" type="file" name="pdf_file" accept=".pdf" required>
+      </div>
+      <div>
+        <label class="form-label">Password</label>
+        <input class="form-control" type="password" name="password" required>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary" type="submit" name="operation" value="encrypt">Set password</button>
+        <button class="btn btn-outline-light" type="submit" name="operation" value="decrypt">Remove password</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

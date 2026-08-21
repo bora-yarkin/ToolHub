@@ -1,0 +1,57 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %}
+{% import "components/toolkit.html" as ui %}
+{% block content %}
+{{ ui.hero("Organize pages", "Remove or extract pages.", "Pick a PDF, list pages to drop or to keep. Download a clean result with a quick visual check.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form id="organizeForm" method="post" action="{{ url_for('pdf_organize.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <input type="hidden" name="operation" id="organizeAction" value="remove">
+      <input type="hidden" name="remove_pages" id="removePages" value="">
+      <input type="hidden" name="extract_pages" id="extractPages" value="">
+      <div>
+        <label class="form-label">PDF file</label>
+        <input class="form-control" type="file" name="pdf_file" id="pdfFile" accept=".pdf" required>
+        <div class="text-muted small mt-1">Pages will render below for you to click-select.</div>
+      </div>
+      <div class="row g-3 organize-layout" id="organizeLayoutRow">
+        <div class="col-lg-7">
+          <div class="page-grid-wrap">
+            <div id="pageGrid" class="page-grid">
+              <div class="text-muted small">Upload a PDF to see page previews.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <div class="eyebrow mb-1">Selected page</div>
+                <div class="text-muted small" id="selectionStatus">No pages selected.</div>
+              </div>
+              <div id="previewPane" class="preview-pane text-muted small flex-grow-1">Tap a page to preview it here.</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-light flex-grow-1" type="button" id="removeSelected">Remove selected</button>
+                <button class="btn btn-primary flex-grow-1" type="submit" data-action="extract">Extract selected</button>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-secondary flex-grow-1" type="submit" id="downloadClean" data-action="remove" disabled>Download cleaned PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="{{ url_for('static', filename='js/pdf/pdf-common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pdf/organize.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{# SPDX-FileCopyrightText: 2026 Bora Yarkın #}
+{# SPDX-License-Identifier: GPL-3.0-only #}
+
+{% extends "base.html" %} {% import "components/toolkit.html" as ui %} {% block content %} {{ ui.hero("Optimize PDF", "Compress PDF's.", "Pick low / medium / high compression, check the size estimate, then download.") }}
+
+<div class="card tool-card">
+  <div class="card-body">
+    <form method="post" action="{{ url_for('pdf_compress.action') }}" enctype="multipart/form-data" class="v-stack gap-3">
+      <input type="hidden" name="action" value="compress" />
+      <div>
+        <label class="form-label">PDF file</label>
+        <input class="form-control" type="file" name="pdf_file" id="pdfFile" accept=".pdf" required />
+        <div class="text-muted small mt-1" id="sizeEst">Choose a file to view estimated output sizes.</div>
+      </div>
+      <div>
+        <label class="form-label">Compression level</label>
+        <div class="btn-group w-100" role="group" aria-label="Compression level">
+          <input type="radio" class="btn-check" name="compression_level" id="compLow" value="low" />
+          <label class="btn btn-outline-light" for="compLow">Low (minimal)</label>
+
+          <input type="radio" class="btn-check" name="compression_level" id="compMed" value="medium" checked />
+          <label class="btn btn-outline-light" for="compMed">Medium</label>
+
+          <input type="radio" class="btn-check" name="compression_level" id="compHigh" value="high" />
+          <label class="btn btn-outline-light" for="compHigh">High (strong)</label>
+        </div>
+        <div class="text-muted small mt-1">Low keeps quality; Medium balances; High strongly compresses images.</div>
+      </div>
+      <button class="btn btn-primary" type="submit">Optimize & download</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/pdf/compress.js') }}"></script>
+{% endblock %}
