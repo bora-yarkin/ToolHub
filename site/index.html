@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b21">
+<title>ToolHub</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/vendor/pdf-lib.js"></script>
+<script src="/vendor/jszip.js"></script>
+<script type="module" src="/js/app.mjs"></script>
+</head>
+<body>
+<div id="toolhub-desktop" aria-label="Document workspace">
+  <header class="hub-top">
+    <div class="hub-title"><span class="hub-brand-mark"><svg class="hub-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#workspace"></use></svg></span><h1>ToolHub</h1></div>
+    <div class="hub-top-actions">
+      <button type="button" data-action="new" aria-label="New file" title="New file"><svg class="hub-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#new"></use></svg><span>New</span></button>
+      <button class="hub-outline" type="button" data-action="add" aria-label="Add files" title="Add files"><svg class="hub-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#folder-open"></use></svg><span>Add files</span></button>
+      <button type="button" data-action="undo" aria-label="Undo" title="Undo"><svg class="hub-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#undo"></use></svg><span>Undo</span></button>
+      <button class="hub-primary" type="button" data-action="export"><svg class="hub-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#download"></use></svg>Export</button>
+    </div>
+  </header>
+  <div class="hub-toolbar">
+    <div class="hub-tabbar" data-tabs role="tablist" aria-label="Editing tabs"></div>
+    <div class="hub-ribbon" data-ribbon id="hub-ribbon-panel" role="tabpanel" aria-label="Editing tools"></div>
+  </div>
+  <div class="hub-workspace">
+    <aside class="hub-files" data-drop-list="files" aria-label="Files">
+      <div class="hub-pane-head"><h2>Files</h2><span data-file-count></span></div>
+      <label class="hub-rail-scope"><input type="checkbox" data-files-all><span data-file-scope>Select all</span></label>
+      <div class="hub-file-list" data-files></div>
+    </aside>
+    <section class="hub-main" aria-label="Document preview">
+      <div class="hub-docbar" data-docbar></div>
+      <div class="hub-live-tools" data-tool-dock>
+        <section class="hub-drawer" data-drawer aria-labelledby="hub-tool-title" hidden></section>
+      </div>
+      <div class="hub-board" data-board></div>
+    </section>
+    <aside class="hub-pages" data-drop-list="pages" aria-label="Pages">
+      <div class="hub-pane-head"><h2>Pages</h2><span data-page-count></span></div>
+      <label class="hub-rail-scope"><input type="checkbox" data-pages-all><span data-page-scope>Select all</span></label>
+      <div class="hub-page-list" data-pages></div>
+    </aside>
+  </div>
+  <footer class="hub-status"><span data-status role="status"></span><button type="button" data-action="history"><svg class="hub-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#history"></use></svg>History</button></footer>
+  <dialog class="hub-popup" data-tool-dialog aria-labelledby="hub-tool-title">
+    <div data-tool-mount></div>
+    <div class="hub-popup-status" data-popup-status role="status" hidden></div>
+  </dialog>
+  <div class="hub-context" data-context hidden></div>
+  <input data-picker type="file" multiple hidden>
+</div>
+<dialog id="hub-dialog"><form method="dialog"></form></dialog>
+<dialog id="hub-office-dialog" aria-label="Office editor"></dialog>
+</body>
+</html>
