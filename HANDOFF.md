@@ -1,17 +1,16 @@
 # ToolHub handoff
 
-## Resume the pending push
+## Resume in the original local checkout
 
-GitHub rejected the push because `bora-yarkin/ToolHub` is archived. The commit is in `.handoff/ToolHub-main.bundle` in the original checkout. Import it from the project directory in a local session with Git write access.
+The rewrite is published on GitHub `main`. If the original checkout is still on `c47f424`, run these commands from that checkout while on `main` in a local session with Git write access.
 
 ```sh
-git bundle verify .handoff/ToolHub-main.bundle
-git fetch .handoff/ToolHub-main.bundle refs/heads/main:refs/heads/toolhub-handoff
-git reset --mixed toolhub-handoff
+git fetch origin
+git reset --mixed origin/main
 git status --short --branch
 ```
 
-The mixed reset advances the checked-out local `main` and preserves the workspace files. Once the owner unarchives `origin`, run `git push origin main`. A push to a replacement remote requires its destination to be chosen first.
+The mixed reset advances the checked-out `main` to the published commit and preserves the workspace files. A fresh checkout of GitHub `main` can start with the setup below.
 
 ## Run locally
 
