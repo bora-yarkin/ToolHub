@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | PDF.js 6.2.108 browser build | Mozilla PDF.js distribution mirrored in conradhunter/pdf-viewer, vendor/pdfjs | Apache-2.0 |
 | pdf-lib browser build | Hopding/pdf-lib distribution mirrored in conradhunter/pdf-viewer, vendor/pdf-lib | MIT |
+| Project Nayuki QR Code generator 1.8.0 | [Pinned TypeScript source](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/typescript-javascript/qrcodegen.ts), compiled to ES2022 with TypeScript 5.9.3 and exported as a browser module | MIT |
 | JSZip | Stuk/jszip, dist/jszip.min.js | MIT or GPL-3.0 |
 | pdf-lib-encrypt 1.0.3 | bodnar777/pdf-lib-encrypt, src/index.js | MIT |
 | Noto Sans | notofonts/noto-fonts, hinted/ttf/NotoSans | SIL Open Font License 1.1 |

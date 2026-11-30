@@ -145,6 +145,11 @@
     if(event.origin!==origin) return;
     const data=event.data;
     if(!data) return;
+    if(event.source===parent&&data.type==='office-presentation-command'&&original?.kind==='slide') {
+      try { window.toolhubPresentationCommand(contentWindow(),data.action,data.index); }
+      catch { relay({type:'office-presentation-error'}); }
+      return;
+    }
     try {
       if(event.source===parent&&data.type==='office-open'&&!editor) open(data);
       if(event.source===parent&&data.type==='office-save'&&editor) save(data);

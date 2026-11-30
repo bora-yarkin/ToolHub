@@ -1,4 +1,4 @@
-const shellName='toolhub-shell-6';
+const shellName='toolhub-shell-7';
 const officeName='toolhub-onlyoffice-9.3-v4';
 const officeScope='/vendor/onlyoffice-9.3/';
 const shellAssets=[
@@ -6,6 +6,8 @@ const shellAssets=[
   '/office-editor.html','/templates/blank.docx','/templates/blank.xlsx','/templates/blank.pptx',
   '/js/app.mjs','/js/model.mjs','/js/compat.mjs','/js/pdf.mjs','/js/pdf-worker.mjs',
   '/js/office.mjs','/js/office-render.mjs','/js/office-editor.mjs','/js/office-editor-engine.js','/js/office-ephemeral.js',
+  '/js/office-presentation-bridge.js','/js/presentation-remote-host.mjs',
+  '/js/presentation-remote-protocol.mjs','/vendor/qrcodegen.mjs',
   '/js/image.mjs','/js/security.mjs','/js/ocr.mjs','/js/ocr-worker.js',
   '/vendor/pdf.mjs','/vendor/pdf.worker.mjs','/vendor/pdf-encrypt.mjs','/vendor/pdf-lib.js','/vendor/jszip.js',
   '/vendor/NotoSans-Regular.ttf','/vendor/tesseract-core.wasm.js','/vendor/deu.traineddata.gz',

@@ -578,3 +578,18 @@ button:disabled { cursor: default; }
   .hub-hover-action { opacity: 1; pointer-events: auto; }
   #toolhub-desktop .hub-field :is(input,select) { font-size: 16px; }
 }
+
+.presentation-pair {
+  max-width: min(34rem, calc(100vw - 2rem));
+  color: var(--hub-ink);
+  background: var(--hub-panel);
+  border: 1px solid var(--hub-control-line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.presentation-pair::backdrop { background: var(--hub-backdrop); }
+.presentation-pair h2 { margin: 0 0 .5rem; font-size: 1rem; }
+.presentation-pair canvas { display: block; width: min(100%, 19rem); height: auto; margin: .75rem auto; }
+.presentation-pair input { width: 100%; margin-bottom: .75rem; }
+.presentation-pair :is(canvas, input)[hidden] { display: none; }
+.presentation-pair .office-actions { flex-wrap: wrap; }

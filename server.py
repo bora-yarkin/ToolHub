@@ -3,11 +3,22 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
+from presentation_remote import PATH as REMOTE_PATH, PresentationRelay, handle_remote
+
 
 SITE = Path(__file__).resolve().parent / 'site'
 OFFICE_PATH = '/vendor/onlyoffice-9.3/'
 OFFICE_QUERY = frozenset(('_dc', 'lang', 'customer', 'type', 'frameEditorId', 'parentOrigin',
                          'headerlogo', 'uitheme', 'isForm', 'fileType', 'mode', 'wopi'))
+
+
+class ToolHubServer(ThreadingHTTPServer):
+    def __init__(self, address, handler):
+        self.presentation_relay = PresentationRelay()
+        super().__init__(address, handler)
+
+    def service_actions(self):
+        self.presentation_relay.prune()
 
 
 class StaticFiles(SimpleHTTPRequestHandler):
@@ -50,6 +61,12 @@ class StaticFiles(SimpleHTTPRequestHandler):
             return None
         return super().send_head()
 
+    def do_POST(self):
+        if self.path == REMOTE_PATH:
+            handle_remote(self, self.server.presentation_relay)
+        else:
+            self.send_error(501)
+
     def list_directory(self, _path):
         self.send_error(404)
         return None
@@ -60,7 +77,7 @@ def main():
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8765)
     args = parser.parse_args()
-    with ThreadingHTTPServer((args.host, args.port), StaticFiles) as server:
+    with ToolHubServer((args.host, args.port), StaticFiles) as server:
         print(f'ToolHub is available at http://{args.host}:{server.server_port}', flush=True)
         try:
             server.serve_forever()

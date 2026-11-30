@@ -1,0 +1,45 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  width: min(100%, 48rem);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: Canvas;
+  color: CanvasText;
+}
+header, main, footer { padding: .75rem 1rem; }
+header { border-bottom: 1px solid GrayText; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: 1.15rem; }
+h2 { font-size: 1rem; }
+#status { margin-top: .25rem; }
+main { flex: 1; }
+img { display: block; max-width: 100%; margin: auto; }
+button, input { font: inherit; }
+button, summary { min-height: 44px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+#advance { display: block; width: 100%; border: 0; padding: 0; background: transparent; }
+#advance:has(img:not([src])) { display: none; }
+#slide { max-height: 45dvh; object-fit: contain; }
+.slide-tools, .timer, .controls, .more { display: flex; align-items: center; gap: .5rem; }
+.slide-tools, .timer { justify-content: space-between; flex-wrap: wrap; }
+section { margin: 1rem 0; }
+#notes { margin-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+details { border-top: 1px solid GrayText; }
+summary { align-content: center; cursor: pointer; }
+.more { flex-wrap: wrap; padding-bottom: .75rem; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+input { width: 5rem; min-height: 44px; }
+figure { flex-basis: 100%; }
+figure img { max-height: 25dvh; }
+figcaption { text-align: center; }
+footer { position: sticky; bottom: 0; background: Canvas; border-top: 1px solid GrayText; }
+.controls button { flex: 1; min-height: 56px; font-weight: 600; }
+output { font-variant-numeric: tabular-nums; }
+body.immersive { width: 100%; }
+body.immersive header, body.immersive section, body.immersive details { display: none; }
+body.immersive #slide { max-height: calc(100dvh - 10rem); }
+body.immersive .timer { display: none; }

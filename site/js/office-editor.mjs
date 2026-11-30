@@ -1,3 +1,5 @@
+import {attachPresentationRemote} from './presentation-remote-host.mjs';
+
 const documentTypes={
   docx:'word',odt:'word',doc:'word',rtf:'word',
   xlsx:'cell',ods:'cell',xls:'cell',csv:'cell',
@@ -65,7 +67,7 @@ export function createOfficeSession(container,file,bytes,signal,onEvent=()=>{},f
       else request.resolve(data.bytes);
     } else if(data?.type==='office-error') {
       dispose(new Error(data.message));
-    } else if(['office-modified','office-native-save','office-close','office-progress'].includes(data?.type)) onEvent(data);
+    } else if(['office-modified','office-native-save','office-close','office-progress','office-presentation-state','office-presentation-error'].includes(data?.type)) onEvent(data);
   }
 
   async function save(format=file.type) {
@@ -86,7 +88,9 @@ export function createOfficeSession(container,file,bytes,signal,onEvent=()=>{},f
   window.addEventListener('message',receive);
   signal.addEventListener('abort',abort,{once:true});
   container.append(frame);
-  return {ready,save,dispose};
+  return {ready,save,dispose,presentation(action,index) {
+    if(!disposed) post({type:'office-presentation-command',action,index});
+  }};
 }
 
 export async function openOfficeEditor(file,bytes,signal,fonts) {
@@ -99,6 +103,13 @@ export async function openOfficeEditor(file,bytes,signal,fonts) {
   const close=dialog.querySelector('[data-office-close]');
   const save=dialog.querySelector('[data-office-save]');
   const status=dialog.querySelector('.office-status');
+  const remoteButton=documentTypes[file.type]==='slide'?document.createElement('button'):null;
+  if(remoteButton) {
+    remoteButton.type='button';
+    remoteButton.textContent='Presentation remote';
+    remoteButton.disabled=true;
+    close.before(remoteButton);
+  }
   const controller=new AbortController();
   const listeners={signal:controller.signal};
   let modified=false;
@@ -107,6 +118,7 @@ export async function openOfficeEditor(file,bytes,signal,fonts) {
   dialog.showModal();
   try {
     return await new Promise(resolve=>{
+      let updateRemote;
       const session=createOfficeSession(dialog,file,bytes,signal,event=>{
         if(event.type==='office-modified'&&event.modified) modified=true;
         if(event.type==='office-native-save') {
@@ -114,7 +126,10 @@ export async function openOfficeEditor(file,bytes,signal,fonts) {
           modified=false;
         }
         if(event.type==='office-close') discard();
+        if(event.type==='office-presentation-state') updateRemote?.(event.state);
+        if(event.type==='office-presentation-error') updateRemote?.({error:true});
       },fonts);
+      if(remoteButton) updateRemote=attachPresentationRemote(dialog,remoteButton,session.presentation,controller.signal);
 
       function finish(value) {
         session.dispose();
@@ -146,6 +161,7 @@ export async function openOfficeEditor(file,bytes,signal,fonts) {
       },listeners);
       session.ready.then(()=>{
         save.disabled=false;
+        if(remoteButton) remoteButton.disabled=false;
         status.hidden=true;
       },showError);
     });

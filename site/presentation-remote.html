@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation remote · ToolHub</title>
+  <link rel="stylesheet" href="/presentation-remote.css">
+  <script type="module" src="/js/presentation-remote-phone.mjs"></script>
+</head>
+<body>
+  <header>
+    <h1>Presentation remote</h1>
+    <p id="status" role="status">Connecting…</p>
+  </header>
+  <main hidden>
+    <button type="button" id="advance" aria-label="Advance presentation" disabled>
+      <img id="slide" alt="Current slide">
+    </button>
+    <div class="slide-tools">
+      <span id="position"></span>
+      <button type="button" id="fullscreen" aria-pressed="false">Full screen</button>
+    </div>
+    <section aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Presenter notes</h2>
+      <p id="notes"></p>
+    </section>
+    <details>
+      <summary>More controls</summary>
+      <div class="more">
+        <button type="button" data-jump="first" disabled>First slide</button>
+        <button type="button" data-jump="last" disabled>Last slide</button>
+        <form id="jump">
+          <label for="number">Slide number</label>
+          <input id="number" type="number" inputmode="numeric" min="1" required>
+          <button type="submit" disabled>Go</button>
+        </form>
+        <figure id="next-preview" hidden>
+          <img alt="Next slide">
+          <figcaption>Next slide</figcaption>
+        </figure>
+      </div>
+    </details>
+  </main>
+  <footer hidden>
+    <div class="timer">
+      <span>Presentation <output aria-live="off" id="elapsed">0:00</output></span>
+      <span>Slide <output aria-live="off" id="slide-time">0:00</output></span>
+      <button type="button" id="timer-toggle">Pause timers</button>
+    </div>
+    <div class="controls">
+      <button type="button" data-command="previous" disabled>Previous</button>
+      <button type="button" data-command="next" disabled>Next</button>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # ToolHub
 
-A local-first workspace for PDF and image work. The editor runs in the browser. The Python server serves static HTML, CSS, JavaScript, fonts, and processing engines.
+A local-first workspace for PDF and image work. The editor runs in the browser. The Python server serves the app and relays encrypted messages for the optional presentation remote.
 
 ## Run
 
@@ -31,7 +31,17 @@ On localhost or HTTPS, ToolHub caches the app for offline use. Open each type of
 - **Export** has compression and password protection. Same-format exports default to the exact source filename. Duplicate entries in one ZIP get numeric suffixes.
 - **Image** has resize, fit with padding or cropping, grid composition, and tile splitting with an option to preserve remainder pixels.
 
-All workspace state lives in the browser tab. The server disables access logging and accepts no file uploads. Exports are written only by the browser's download action. Reloading starts a fresh workspace.
+Workspace documents and edits live in the browser tab. The server disables access logging and accepts no document uploads. Exports are written only by the browser's download action. Reloading starts a fresh workspace.
+
+## Presentation remote
+
+Open a slide deck in ONLYOFFICE, choose **Presentation remote**, and scan the QR code or copy its link to your phone. Choose **Start slideshow** on the presenter computer. The phone shows the current slide, next-slide preview, presenter notes, and timers. Tap the slide preview or use **Next** and **Previous** to use ONLYOFFICE's native slideshow navigation. **More controls** has first, last, and jump-to-slide actions. Choose **Stop remote** on the computer to revoke its pairing.
+
+Both devices need to reach the same ToolHub URL. For a Cloudflare Tunnel, use a [public hostname protected by Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) and point the tunnel at the Python server. Keep browser sign-in enabled for the whole hostname, including the phone page and `/api/presentation-remote`. If the sign-in flow drops the pairing information, scan the same QR code again after signing in on the phone. The QR uses the browser's current origin, so use the public URL on the presenter computer too. A `localhost` URL is suitable for testing two browsers on one computer.
+
+For other reverse proxies, use HTTPS, preserve the public `Host` header, and forward same-origin POST requests to `/api/presentation-remote` without caching. The remote requires a single running ToolHub server for both browsers and an online session. Static-only hosting supports the workspace without the remote.
+
+A pairing link authorizes one phone and expires after ten minutes if unused. The browsers encrypt slide previews, notes, and commands before sending them to the relay, which holds them in memory. Keep the pairing link private. **Stop remote** closes the session immediately when the server is reachable. Sessions also expire after two minutes without presenter contact or after eight hours.
 
 ## Current limits
 
@@ -48,6 +58,7 @@ Production has no Node or Python package dependencies. Development checks use No
 - node tests/core.mjs exercises real PDF reading/writing, filename preservation, page ordering, geometry, bookmarks, Unicode, Office exports, and PDF encryption.
 - Set TOOLHUB_FIXTURE_PYTHON to a Python with PyMuPDF, Pillow, python-docx, and openpyxl to check generated documents with independent readers. node tests/redaction.mjs additionally uses the native raster test bridge to inspect redacted pixels and extracted text.
 - node tests/ocr.cjs tests/fixtures/ocr-deu.png runs the vendored OCR engine and model against a real image.
+- node tests/presentation-remote.cjs checks QR pairing, notes and previews, slideshow controls, timers, fullscreen, and revocation using two Chromium browsers.
 - node tests/browser.cjs runs end-to-end checks with Playwright and Chromium. Set TOOLHUB_TEST_URL to test a running instance. In a restricted macOS test environment, TOOLHUB_BROWSER_SINGLE_PROCESS=1 runs headless Chromium in one process. Set TOOLHUB_BROWSER_CHANNEL=chrome to use an installed Google Chrome.
 
 See THIRD_PARTY.md for vendored software and licenses.
